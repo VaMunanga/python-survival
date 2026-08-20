@@ -1,0 +1,2 @@
+Class-based context manager works
+Generator-based context manager works
