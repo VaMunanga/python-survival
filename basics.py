@@ -23,8 +23,10 @@ def safe_divide(a: float, b: float) -> float | None:
         return None
     return a / b
 
-print(greet("John"))
-print(add_numbers(5, 10))
-print(average([1, 2, 3, 4, 5]))
-print(safe_divide(10, 2))
-print(safe_divide(10, 0))
+if __name__ == "__main__":
+    print(greet("John"))
+    print(add_numbers(5, 10))
+    print(average([1, 2, 3, 4, 5]))
+    print(safe_divide(10, 2))
+    print(safe_divide(10, 0))
+

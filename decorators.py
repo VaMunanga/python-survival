@@ -16,7 +16,8 @@ def slow_function():
 
     return "done"
 
-print(slow_function())
+if __name__== "__main__":
+    print(slow_function())
 
 
 

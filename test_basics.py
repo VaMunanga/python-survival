@@ -1,4 +1,4 @@
-
+import pytest
 from basics import Person, greet, add_numbers, average, safe_divide
 
 
@@ -11,18 +11,18 @@ def test_add_numbers():
 def test_average():
     assert average([1.0,2.0,3.0]) == 2.0
 
-def test_safe_divide():
-    assert(10.0,0.0) == None
+def test_safe_divide_null():
+    assert safe_divide(10.0,0.0) is None
 
-def test_person_adult():
+def test_person_adult_true():
     assert Person("Alice",20).is_adult() == True
 
-def test_person_adult():
+def test_person_adult_false():
     assert Person("Bob",16).is_adult() == False
 
 def test_safe_divide():
-    assert(10.0,2.0) == 5
+    assert safe_divide(10.0,2.0) == 5
 
 def test_average_null():
-    with test_average.raises(ValueError):
+    with pytest.raises(ValueError):
         assert average([])

@@ -1,15 +1,14 @@
-from cintext_managers import FileLogger, file_logger
+from contexts import FileLogger, file_logger
 
 def test_context(tmp_path):
-    path = tmp_path / "log.txt"
-
-    FileLogger(path)
-    with FileLogger(str(path)) as f:
+    path_one = tmp_path / "log.txt"
+   
+    with FileLogger(str(path_one)) as f:
         f.write("hello")
-    assert path.read_text() == "hello"
+    assert path_one.read_text() == "hello"
 
-    with file_logger(str(path)) as f:
+    path_two = tmp_path / "gen.txt"
+    with file_logger(str(path_two)) as f:
         f.write("my boy")
-    assert path.read_text() == "my boy"
+    assert path_two.read_text() == "my boy"
 
-    
